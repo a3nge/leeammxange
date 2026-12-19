@@ -71,20 +71,38 @@
     return (list || f) ? '<div class="thread">' + list + f + '</div>' : '';
   }
 
+  /* Prochain événement : la première activité datée ou le premier voyage daté, dans l'ordre chronologique */
+  L.nextEvent = (now) => {
+    now = now || new Date();
+    const end = (dayStr) => { const d = parseDay(dayStr); d.setDate(d.getDate() + 1); return d; };
+    const ev = [];
+    Store.by('wish').filter((w) => w.data.t === 'act' && w.data.date && !w.data.done).forEach((w) => {
+      const d = w.data;
+      const tm = String(d.time || '').match(/^(\d{1,2}):(\d{2})/);
+      const st = parseDay(d.date);
+      if (tm) st.setHours(+tm[1], +tm[2]);
+      ev.push({ kind: 'act', id: w.id, name: d.name, place: d.place || '', s: st, e: tm ? new Date(st.getTime() + 36e5) : end(d.date), allDay: !tm, when: L.fDateTime(d.date, d.time) });
+    });
+    Store.by('trip').filter((t) => t.data.start).forEach((t) => {
+      const d = t.data, st = parseDay(d.start), en = end(d.end || d.start);
+      ev.push({ kind: 'trip', id: t.id, name: d.name, place: '', s: st, e: en, allDay: true,
+        when: d.end && d.end !== d.start ? 'Du ' + fDay(st) + ' au ' + fDayY(parseDay(d.end)) : fDayY(st) });
+    });
+    return ev.filter((x) => x.e > now).sort((a, b) => a.s - b.s)[0] || null;
+  };
+
   /* ---------- Accueil ---------- */
   L.views = {};
   L.views.home = () => {
     const now = new Date();
-    const moms = L.momentsList().filter((x) => x.e >= now).sort((a, b) => a.s - b.s);
-    const n = moms[0];
+    const n = L.nextEvent(now);
     let hero;
     if (!n) {
-      hero = '<section class="card hero"><div class="eyebrow">Prochaine fois ensemble</div><p class="big">Pas encore de rencontre prévue.</p></section>';
+      hero = '<section class="card hero"><div class="eyebrow">Prochaine fois ensemble</div><p class="big">Rien de daté pour l\'instant. Donne une date à une activité ou à un voyage pour lancer le compte à rebours.</p><button class="btn btn-primary" data-act="tab" data-tab="activities">Voir les activités</button></section>';
     } else {
-      const acts = L.activitiesOf(n.id).length;
       let big;
       if (n.s <= now) {
-        big = '<div class="eyebrow">En ce moment ensemble</div><p class="big">Jusqu\'au ' + fDay(n.e) + ' à ' + fHour(n.e) + '.</p>';
+        big = '<div class="eyebrow">En ce moment</div><p class="big">' + (n.allDay ? 'Aujourd\'hui' : 'Jusqu\'au ' + fDay(n.e) + ' à ' + fHour(n.e)) + '.</p>';
       } else {
         const ms = n.s - now;
         const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5), mi = Math.floor((ms % 36e5) / 6e4);
@@ -92,7 +110,14 @@
           ? '<div class="count"><span class="num">' + d + '</span><span class="unit">' + plural(d, 'jour', 'jours') + '</span></div><p class="sub">et ' + h + ' h ' + L.pad(mi) + ' min avant de se retrouver</p>'
           : '<div class="count"><span class="num">' + h + '</span><span class="unit">h</span><span class="num">' + mi + '</span><span class="unit">min</span></div><p class="sub">avant de se retrouver</p>');
       }
-      hero = '<section class="card hero">' + big + '<div class="sep"></div><div class="place">' + ic.pin + esc(n.m.data.place) + '</div><p class="dates">Du ' + fDay(n.s) + ', ' + fHour(n.s) + '<br>au ' + fDay(n.e) + ', ' + fHour(n.e) + '</p>' + (acts ? '<p class="sub">' + acts + ' ' + plural(acts, "idée d'activité", "idées d'activités") + '</p>' : '') + '</section>';
+      const open = n.kind === 'trip'
+        ? '<button class="btn btn-ghost btn-sm self-start" data-act="openTrip" data-id="' + n.id + '">Ouvrir le voyage</button>'
+        : '<button class="btn btn-ghost btn-sm self-start" data-act="tab" data-tab="activities">Voir les activités</button>';
+      hero = '<section class="card hero">' + big + '<div class="sep"></div>' +
+        '<div class="tagline">' + (n.kind === 'trip' ? 'Voyage' : 'Activité') + '</div>' +
+        '<div class="place">' + (n.kind === 'trip' ? '' : ic.pin) + esc(n.name) + '</div>' +
+        (n.place ? '<p class="dates">' + esc(n.place) + '</p>' : '') +
+        '<p class="dates">' + esc(n.when) + '</p>' + open + '</section>';
     }
 
     const kd = Object.keys(CFG.KEY_DATES).map((k) => {

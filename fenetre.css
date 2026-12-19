@@ -39,14 +39,20 @@ body {
   background-attachment: fixed;
   min-height: 100dvh;
 }
+/* Grain : une couche claire et une couche sombre, comme un papier photo */
+body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+body::before {
+  opacity: .3; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 9 -4 0 0 0 9 -4 0 0 0 9 -4 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
 body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .2; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: .2; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 ::selection { background: var(--ange); color: #4A1824; }
-#scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+#scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block; }
 #gate, #app { position: relative; z-index: 2; }
-@media print { body::after, #scene3d { display: none !important; } body { background: #fff; } }
+@media print { body::before, body::after, #scene3d { display: none !important; } body { background: #fff; } }
 
 /* ---------- 3. Verre commun ---------- */
 .card, .sheet, #tabs, .me-chip, .seg, .picker, .folder, .result, details.manual {
@@ -61,7 +67,8 @@ body::after {
 /* ---------- 4. Titres et textes ---------- */
 .h2 {
   font-family: var(--sans); font-weight: 900; font-stretch: 125%; text-transform: uppercase;
-  font-size: 34px; line-height: .95; letter-spacing: -.01em; color: #FFF3F6;
+  font-size: clamp(25px, 7.8vw, 34px); line-height: .95; letter-spacing: -.01em; color: #FFF3F6;
+  -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere;
   text-shadow: 0 0 12px rgba(252, 204, 220, .7), 0 0 32px rgba(252, 204, 220, .45), 0 0 70px rgba(252, 204, 220, .25);
 }
 .h3 { font-family: var(--sans); font-weight: 800; font-stretch: 112%; font-size: 17px; line-height: 1.25; }
@@ -73,6 +80,13 @@ section > .h3 { text-transform: uppercase; letter-spacing: .02em; font-stretch: 
 .eyebrow.warm, .tagline { color: var(--orange-text); }
 .zone-title { font-family: var(--sans); font-style: normal; font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 20px; }
 .note { color: var(--muted); }
+
+/* Rien ne doit dépasser en largeur sur téléphone */
+.head > div, .grow { min-width: 0; }
+.big, .sub, .sub2, .h3 { overflow-wrap: anywhere; }
+#view { overflow-x: clip; }
+.card .row.between { flex-wrap: wrap; row-gap: 4px; }
+.card .row.small { flex-wrap: wrap; gap: 2px 6px; }
 
 /* ---------- 5. En-tête ---------- */
 #top { padding: calc(14px + env(safe-area-inset-top)) 16px 8px; gap: 12px; }

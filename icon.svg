@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#26090F"/><circle cx="212" cy="256" r="118" fill="#F4B8B0" fill-opacity="0.92"/><circle cx="300" cy="256" r="118" fill="#A9BC6E" fill-opacity="0.92"/><path d="M256 168a118 118 0 0 1 0 176a118 118 0 0 1 0-176z" fill="#FF7A2F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2=".55" y2="1">
+      <stop offset="0" stop-color="#8A3A49"/><stop offset=".45" stop-color="#702F3B"/><stop offset="1" stop-color="#3A1219"/>
+    </linearGradient>
+    <radialGradient id="lueur" cx=".5" cy=".48" r=".42">
+      <stop offset="0" stop-color="#FFE3EC" stop-opacity=".35"/><stop offset="1" stop-color="#FFE3EC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vert" gradientUnits="userSpaceOnUse" x1="0" y1="128" x2="0" y2="384">
+      <stop offset="0" stop-color="#E9F4D2"/><stop offset=".35" stop-color="#A9CF68"/><stop offset=".55" stop-color="#5E7F2C"/><stop offset=".75" stop-color="#B9DA82"/><stop offset="1" stop-color="#6E9235"/>
+    </linearGradient>
+    <linearGradient id="rose" gradientUnits="userSpaceOnUse" x1="0" y1="128" x2="0" y2="384">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FCCCDC"/><stop offset=".55" stop-color="#B9768D"/><stop offset=".75" stop-color="#FFE4EC"/><stop offset="1" stop-color="#C98AA0"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#fond)"/>
+  <rect width="512" height="512" filter="url(#grain)"/>
+  <rect width="512" height="512" fill="url(#lueur)"/>
+  <circle cx="200" cy="256" r="108" fill="none" stroke="url(#vert)" stroke-width="40"/>
+  <circle cx="312" cy="256" r="108" fill="none" stroke="url(#rose)" stroke-width="40"/>
+  <path d="M 236.9 154.5 A 108 108 0 0 1 288.5 194.1" fill="none" stroke="url(#vert)" stroke-width="40"/>
+</svg>

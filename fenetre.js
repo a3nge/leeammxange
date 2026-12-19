@@ -12,7 +12,7 @@
   const bureau = () => mqBureau.matches;
   const calme = () => mqCalme.matches;
   const app = $('#app');
-  L.VERSION = '19 déc. 2026 · 5 (refonte)';
+  L.VERSION = '19 déc. 2026 · 6 (refonte)';
 
   /* ---------- Décor : toile 3D et titre de gauche (ordinateur) ---------- */
   const toile = document.createElement('canvas');
