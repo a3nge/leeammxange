@@ -6,6 +6,7 @@ Nouvelle identité : fond bordeaux grainé, panneaux en verre, objets chromés e
 - **Fichier supprimé** : `retro.css` (l'ancien style rétro). Le bandeau défilant disparaît.
 - **Téléphone** : intro « Leeamm & Ange » avec les anneaux en 3D sur l'accueil, barre d'onglets en verre en bas de l'écran. Le cœur, la note et l'avion apparaissent à côté des titres « Dates à retenir », « Musique » et « Voyages ».
 - **Ordinateur** : le site devient une fenêtre flottante à droite qui s'oriente vers la souris ; le titre et les anneaux restent à gauche.
+- **Retirés** : la partie « Moments ensemble » de l'onglet Activités (il ne reste que les activités) et le bouton vers le Calendrier de l'Avent sur l'accueil. Les moments déjà enregistrés sont conservés : ils servent toujours au compte à rebours et aux albums photo.
 - Si l'appareil ne gère pas la 3D, ou demande moins d'animations, le site affiche le titre en texte et coupe les mouvements.
 
 Pour la mettre en ligne : copie tous les fichiers (sauf ton `config.js`), y compris les dossiers `vendor/` et `fonts/`, puis redéploie comme d'habitude.

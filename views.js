@@ -79,7 +79,7 @@
     const n = moms[0];
     let hero;
     if (!n) {
-      hero = '<section class="card hero"><div class="eyebrow">Prochaine fois ensemble</div><p class="big">Pas encore de rencontre prévue.</p><button class="btn btn-primary" data-act="tab" data-tab="moments">Ajouter un moment ensemble</button></section>';
+      hero = '<section class="card hero"><div class="eyebrow">Prochaine fois ensemble</div><p class="big">Pas encore de rencontre prévue.</p></section>';
     } else {
       const acts = L.activitiesOf(n.id).length;
       let big;

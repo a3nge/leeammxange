@@ -305,9 +305,7 @@
     return '<div class="stack"><div class="head"><div><h2 class="h2">' + T.title + '</h2><p class="sub">' + T.sub + '</p></div><button class="btn btn-primary" data-act="plAdd" data-t="' + t + '">' + T.add.split(' ')[0] + '</button></div>' + summary + filters + seg + body + '</div>';
   }
   L.views.spend = () => planView('spend');
-  { const moments = L.views.moments;
-    L.views.activities = () => '<div class="stack">' + planView('act') + '<div class="sep"></div>' + linkPlaces(moments()) + '</div>';
-  }
+  L.views.activities = () => planView('act');
   A.plView = (el) => { S.pl[el.dataset.t].v = el.dataset.v; redraw(); };
   A.plFolder = (el) => { S.pl[el.dataset.t].f = el.dataset.f; redraw(); };
   A.plWho = (el) => { S.pl[el.dataset.t].w = el.dataset.w; redraw(); };
@@ -414,17 +412,4 @@
     if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* ok */ } }
     if (L.renderPresence) L.renderPresence();
   };
-  const HOME_LINK = {
-    label: "Calendrier de l'Avent",                 // texte du bouton
-    url: 'https://a3nge.github.io/calendrier-de-l-avant-leeamm/'        // adresse ouverte au clic (mets la tienne)
-  };
-  { const o = L.views.home;
-    L.views.home = () => {
-      const h = o();
-      if (!HOME_LINK.url) return h;
-      const marker = '<section class="stack"><h3 class="h3">Dates à retenir</h3>';
-      const btn = '<a class="btn btn-primary btn-block" href="' + esc(HOME_LINK.url) + '" target="_blank" rel="noopener noreferrer">' + esc(HOME_LINK.label) + '</a>';
-      return h.indexOf(marker) >= 0 ? h.replace(marker, btn + marker) : h;
-    };
-  }
 })();
