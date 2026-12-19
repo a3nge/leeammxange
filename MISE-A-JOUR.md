@@ -1,3 +1,17 @@
+# Refonte visuelle « fenêtre » (décembre 2026)
+
+Nouvelle identité : fond bordeaux grainé, panneaux en verre, objets chromés en 3D, vert pour Leeamm (#8DB051) et rose pour Ange (#FCCCDC). Aucune donnée ni fonctionnalité n'est modifiée.
+
+- **Nouveaux fichiers** : `fenetre.css` (le style), `fenetre.js` (les animations et la fenêtre), `scene.js` (la 3D), `vendor/three.min.js` (bibliothèque 3D, licence MIT) et le dossier `fonts/` (polices Syne et Instrument Serif, licence OFL).
+- **Fichier supprimé** : `retro.css` (l'ancien style rétro). Le bandeau défilant disparaît.
+- **Téléphone** : intro « Leeamm & Ange » avec les anneaux en 3D sur l'accueil, barre d'onglets en verre en bas de l'écran. Le cœur, la note et l'avion apparaissent à côté des titres « Dates à retenir », « Musique » et « Voyages ».
+- **Ordinateur** : le site devient une fenêtre flottante à droite qui s'oriente vers la souris ; le titre et les anneaux restent à gauche.
+- Si l'appareil ne gère pas la 3D, ou demande moins d'animations, le site affiche le titre en texte et coupe les mouvements.
+
+Pour la mettre en ligne : copie tous les fichiers (sauf ton `config.js`), y compris les dossiers `vendor/` et `fonts/`, puis redéploie comme d'habitude.
+
+---
+
 # Mise à jour du site : mode d'emploi
 
 Cette mise à jour **ne touche à aucune donnée** déjà enregistrée (idées, photos, voyages, dépenses…). Tout ce que vous avez déjà publié reste tel quel.

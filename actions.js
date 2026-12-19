@@ -591,7 +591,7 @@
     $('#gate').hidden = false;
     $('#app').hidden = true;
   }
-  const gateBrand = '<h1 class="brand"><span class="l">Leeamm</span> <span class="x">X</span> <span class="a">Ange</span></h1>';
+  const gateBrand = '<h1 class="brand" aria-label="Leeamm et Ange"><span class="l">Leeamm</span> <span class="x" aria-hidden="true">&amp;</span> <span class="a">Ange</span></h1>';
   function showGate(msg) {
     gateShow(gateBrand + '<p class="sub">Un petit coin rien qu\'à nous deux.</p><form class="stack-sm" data-form="login"><label class="field"><span>Mot de passe</span><input class="input" type="password" name="pw" autocomplete="current-password" required></label>' + (msg ? '<p class="error">' + esc(msg) + '</p>' : '') + '<button class="btn btn-primary btn-block" type="submit">Entrer</button></form>');
   }
